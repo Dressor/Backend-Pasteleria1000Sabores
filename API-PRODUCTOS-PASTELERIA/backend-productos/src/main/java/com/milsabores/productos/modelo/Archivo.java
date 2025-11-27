@@ -1,4 +1,4 @@
-package com.milsabores.archivos.model;
+package com.milsabores.productos.modelo;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;

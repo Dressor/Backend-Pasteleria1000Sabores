@@ -1,13 +1,13 @@
 
-
-# Profile para Postgres: activa con -Dspring.profiles.active=prod
 ---
+# Production/Postgres profile: activate with -Dspring.profiles.active=prod
 spring:
   config:
     activate:
       on-profile: prod
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:pasteleria}
+    driver-class-name: org.postgresql.Driver
     username: ${DB_USER:postgres}
     password: ${DB_PASSWORD:sys}
   jpa:
@@ -19,7 +19,7 @@ server:
   port: 8081
 
 jwt:
-  secret: ${JWT_SECRET:replace-this-secret-with-env-var}
+  secret: ${JWT_SECRET:my-super-strong-jwt-secret-key-1234567890}
   expirationMs: 3600000 # 1h
 
 springdoc:

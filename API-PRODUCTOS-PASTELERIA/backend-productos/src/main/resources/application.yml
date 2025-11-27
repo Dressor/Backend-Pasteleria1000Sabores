@@ -1,32 +1,29 @@
-spring:
-  profiles:
-    active: prod
 
 ---
+# Production/Postgres profile: activate with -Dspring.profiles.active=prod
 spring:
   config:
     activate:
       on-profile: prod
-
   datasource:
-    url: jdbc:postgresql://localhost:5432/pasteleria
-    username: postgres
-    password: sys
-
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:pasteleria}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:sys}
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
 
 server:
   port: 8082
 
 jwt:
-  secret: my-super-strong-jwt-secret-key-1234567890
-  expirationMs: 3600000
+  secret: ${JWT_SECRET:my-super-strong-jwt-secret-key-1234567890}
+  expirationMs: 3600000 # 1h
 
-logging:
-  level:
-    root: DEBUG
-    org.springframework.web: DEBUG
-    org.hibernate: INFO
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
