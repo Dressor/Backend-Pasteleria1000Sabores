@@ -150,4 +150,57 @@ public class AuthController {
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.status(404).body(Map.of("error", "Usuario no encontrado")));
     }
+    // ---------------- UPDATE USER ---------------------
+    record UpdateRequest(
+            String nombre,
+            String celular,
+            String direccion,
+            String fechaNacimiento
+    ) {}
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<?> updateUser(
+            @PathVariable Long id,
+            @RequestHeader("Authorization") String authHeader,
+            @RequestBody UpdateRequest req
+    ) {
+        if (!authHeader.startsWith("Bearer ")) {
+            return ResponseEntity.status(401).body(Map.of("error", "Token faltante"));
+        }
+
+        String token = authHeader.substring(7);
+        if (!jwtUtil.validateToken(token)) {
+            return ResponseEntity.status(401).body(Map.of("error", "Token inválido"));
+        }
+
+        String emailToken = jwtUtil.getSubject(token);
+
+        User loggedUser = userRepository.findByEmail(emailToken).orElseThrow();
+        User userToUpdate = userRepository.findById(id).orElse(null);
+
+        if (userToUpdate == null) {
+            return ResponseEntity.status(404).body(Map.of("error", "Usuario no encontrado"));
+        }
+
+        // Solo Admin o el mismo usuario
+        boolean isAdmin = loggedUser.getRoles().contains(Role.ROLE_ADMIN);
+        boolean isOwner = loggedUser.getId().equals(id);
+
+        if (!isAdmin && !isOwner) {
+            return ResponseEntity.status(403).body(Map.of("error", "No autorizado"));
+        }
+
+        if (req.nombre() != null) userToUpdate.setNombre(req.nombre());
+        if (req.celular() != null) userToUpdate.setCelular(req.celular());
+        if (req.direccion() != null) userToUpdate.setDireccion(req.direccion());
+        if (req.fechaNacimiento() != null && !req.fechaNacimiento().isBlank()) {
+            userToUpdate.setFechaNacimiento(LocalDate.parse(req.fechaNacimiento()));
+        }
+
+        userRepository.save(userToUpdate);
+
+        return ResponseEntity.ok(Map.of("message", "Usuario actualizado"));
+    }
+
+
 }
