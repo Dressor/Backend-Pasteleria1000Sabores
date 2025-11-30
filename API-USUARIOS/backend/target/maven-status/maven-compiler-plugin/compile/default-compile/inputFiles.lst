@@ -1,0 +1,10 @@
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\security\JwtUtil.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\BackendApplication.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\config\SecurityConfig.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\config\CorsConfig.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\model\User.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\model\Role.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\controller\AuthController.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\repository\UserRepository.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\security\UserDetailsServiceImpl.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-USUARIOS\backend\src\main\java\com\milsabores\backend\security\JwtAuthenticationFilter.java

@@ -1,0 +1,14 @@
+com\milsabores\backend\config\CorsConfig.class
+com\milsabores\backend\security\JwtUtil.class
+com\milsabores\backend\config\CorsConfig$1.class
+com\milsabores\backend\controller\AuthController$UpdateRequest.class
+com\milsabores\backend\model\User.class
+com\milsabores\backend\security\UserDetailsServiceImpl.class
+com\milsabores\backend\BackendApplication.class
+com\milsabores\backend\security\SecurityConfig.class
+com\milsabores\backend\controller\AuthController.class
+com\milsabores\backend\model\Role.class
+com\milsabores\backend\controller\AuthController$LoginRequest.class
+com\milsabores\backend\controller\AuthController$RegisterRequest.class
+com\milsabores\backend\security\JwtAuthenticationFilter.class
+com\milsabores\backend\repository\UserRepository.class
