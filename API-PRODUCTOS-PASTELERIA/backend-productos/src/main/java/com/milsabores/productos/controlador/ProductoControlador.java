@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v1/productos")
@@ -26,6 +27,7 @@ public class ProductoControlador {
         return repo.findAll();
     }
 
+    // Método para obtener por ID (estándar)
     @GetMapping("/{id}")
     public ResponseEntity<?> obtener(@PathVariable Long id) {
         return repo.findById(id)
@@ -35,50 +37,21 @@ public class ProductoControlador {
 
     @PostMapping
     public ResponseEntity<?> crear(@RequestBody ProductoDTO dto, HttpServletRequest request) {
-
-        Claims claims = (Claims) request.getAttribute("claims");
-
-        if (claims == null || !(claims.get("roles") instanceof java.util.List) ||
-                !((java.util.List<?>) claims.get("roles")).contains("ROLE_ADMIN")) {
-            return ResponseEntity.status(403).body(Map.of("error", "Requiere rol ADMIN"));
-        }
+        if (!esAdmin(request)) return accesoDenegado();
 
         Producto p = new Producto();
-        p.setCodigo(dto.codigo);
-        p.setNombre(dto.nombre);
-        p.setDescripcion(dto.descripcion);
-        p.setPrecio(dto.precio);
-        p.setStock(dto.stock);
-        p.setArchivoImagenId(dto.archivoImagenId);
-
+        actualizarEntidad(p, dto);
         repo.save(p);
-
         return ResponseEntity.ok(p);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizar(
-            @PathVariable Long id,
-            @RequestBody ProductoDTO dto,
-            HttpServletRequest request
-    ) {
-
-        Claims claims = (Claims) request.getAttribute("claims");
-
-        if (claims == null || !(claims.get("roles") instanceof java.util.List) ||
-                !((java.util.List<?>) claims.get("roles")).contains("ROLE_ADMIN")) {
-            return ResponseEntity.status(403).body(Map.of("error", "Requiere rol ADMIN"));
-        }
+    public ResponseEntity<?> actualizar(@PathVariable Long id, @RequestBody ProductoDTO dto, HttpServletRequest request) {
+        if (!esAdmin(request)) return accesoDenegado();
 
         return repo.findById(id)
                 .map(existing -> {
-                    existing.setCodigo(dto.codigo);
-                    existing.setNombre(dto.nombre);
-                    existing.setDescripcion(dto.descripcion);
-                    existing.setPrecio(dto.precio);
-                    existing.setStock(dto.stock);
-                    existing.setArchivoImagenId(dto.archivoImagenId);
-
+                    actualizarEntidad(existing, dto);
                     repo.save(existing);
                     return ResponseEntity.ok(existing);
                 })
@@ -86,22 +59,45 @@ public class ProductoControlador {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> eliminar(
-            @PathVariable Long id,
-            HttpServletRequest request
-    ) {
+    public ResponseEntity<?> eliminar(@PathVariable Long id, HttpServletRequest request) {
+        if (!esAdmin(request)) return accesoDenegado();
 
-        Claims claims = (Claims) request.getAttribute("claims");
-
-        if (claims == null || !(claims.get("roles") instanceof java.util.List) ||
-                !((java.util.List<?>) claims.get("roles")).contains("ROLE_ADMIN")) {
-            return ResponseEntity.status(403).body(Map.of("error", "Requiere rol ADMIN"));
-        }
-
-        if (!repo.existsById(id))
-            return ResponseEntity.notFound().build();
+        if (!repo.existsById(id)) return ResponseEntity.notFound().build();
 
         repo.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // --- Métodos Privados Auxiliares ---
+
+    private boolean esAdmin(HttpServletRequest request) {
+        Claims claims = (Claims) request.getAttribute("claims");
+        if (claims == null) return false;
+
+        Object rolesObj = claims.get("roles");
+        if (rolesObj instanceof java.util.List<?>) {
+            java.util.List<?> roles = (java.util.List<?>) rolesObj;
+            return roles.contains("ROLE_ADMIN") || roles.contains("admin");
+        }
+        return false;
+    }
+
+    private ResponseEntity<?> accesoDenegado() {
+        return ResponseEntity.status(403).body(Map.of("error", "Requiere rol ADMIN"));
+    }
+
+    // AQUÍ OCURRE LA MAGIA DE GUARDAR LA IMAGEN
+    private void actualizarEntidad(Producto p, ProductoDTO dto) {
+        p.setCodigo(dto.codigo);
+        p.setNombre(dto.nombre);
+        p.setDescripcion(dto.descripcion);
+        p.setPrecio(dto.precio);
+        p.setStock(dto.stock);
+        p.setCategoria(dto.categoria);
+
+        // Si el DTO trae una imagen nueva (texto base64), la actualizamos
+        if (dto.imagenBase64 != null && !dto.imagenBase64.isEmpty()) {
+            p.setImagenBase64(dto.imagenBase64);
+        }
     }
 }

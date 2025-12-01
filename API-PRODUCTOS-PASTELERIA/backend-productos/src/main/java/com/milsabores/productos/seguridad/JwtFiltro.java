@@ -1,18 +1,16 @@
 package com.milsabores.productos.seguridad;
 
 import io.jsonwebtoken.Claims;
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
+import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.http.HttpHeaders;
-import org.springframework.util.StringUtils;
-import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.List;
 
-public class JwtFiltro extends OncePerRequestFilter {
+// NOTA: No le ponemos @Component aquí para evitar que Spring lo registre duplicado
+// (ya lo registramos manualmente en FiltroConfig).
+public class JwtFiltro implements Filter {
+
     private final JwtUtil jwtUtil;
 
     public JwtFiltro(JwtUtil jwtUtil) {
@@ -20,16 +18,38 @@ public class JwtFiltro extends OncePerRequestFilter {
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        final String header = request.getHeader(HttpHeaders.AUTHORIZATION);
-        if (StringUtils.hasText(header) && header.startsWith("Bearer ")) {
-            String token = header.substring(7);
-            if (jwtUtil.validarToken(token)) {
-                Claims claims = jwtUtil.obtenerClaims(token);
-                request.setAttribute("claims", claims);
-                // roles claim estará disponible como List<String>
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException {
+
+        HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse res = (HttpServletResponse) response;
+
+        // 1. IMPORTANTE PARA REACT: Permitir preflight requests (OPTIONS)
+        // Sin esto, CORS fallará aunque tengas CorsConfig.
+        if (req.getMethod().equalsIgnoreCase("OPTIONS")) {
+            chain.doFilter(request, response);
+            return;
+        }
+
+        // 2. Permitir GET públicos sin token
+        if (req.getMethod().equalsIgnoreCase("GET") && req.getHeader("Authorization") == null) {
+            chain.doFilter(request, response);
+            return;
+        }
+
+        // 3. Validar Token para POST, PUT, DELETE (o GET con token)
+        String authHeader = req.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7);
+            Claims claims = jwtUtil.extractAllClaims(token);
+
+            if (claims != null) {
+                // Guardamos los claims en el request para que el Controlador los lea
+                req.setAttribute("claims", claims);
             }
         }
-        filterChain.doFilter(request, response);
+
+        // Continuar con la cadena (El controlador decidirá si rechaza si claims es null)
+        chain.doFilter(request, response);
     }
 }

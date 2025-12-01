@@ -1,6 +1,7 @@
 C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-PRODUCTOS-PASTELERIA\backend-productos\src\main\java\com\milsabores\productos\repositorio\ProductoRepositorio.java
 C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-PRODUCTOS-PASTELERIA\backend-productos\src\main\java\com\milsabores\productos\config\WebConfig.java
 C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-PRODUCTOS-PASTELERIA\backend-productos\src\main\java\com\milsabores\productos\controlador\ArchivoController.java
+C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-PRODUCTOS-PASTELERIA\backend-productos\src\main\java\com\milsabores\productos\config\GlobalExceptionHandler.java
 C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-PRODUCTOS-PASTELERIA\backend-productos\src\main\java\com\milsabores\productos\modelo\Archivo.java
 C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-PRODUCTOS-PASTELERIA\backend-productos\src\main\java\com\milsabores\productos\config\CorsConfig.java
 C:\Users\dazca\IdeaProjects\Backend-Pasteleria1000Sabores\API-PRODUCTOS-PASTELERIA\backend-productos\src\main\java\com\milsabores\productos\controlador\ProductoControlador.java

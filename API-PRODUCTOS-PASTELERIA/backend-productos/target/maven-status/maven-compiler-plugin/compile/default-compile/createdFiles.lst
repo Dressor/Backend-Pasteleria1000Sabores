@@ -1,3 +1,4 @@
+com\milsabores\productos\config\GlobalExceptionHandler.class
 com\milsabores\productos\servicio\ArchivoService.class
 com\milsabores\productos\config\CorsConfig$1.class
 com\milsabores\productos\modelo\Archivo.class
@@ -6,7 +7,7 @@ com\milsabores\productos\ProductosApplication.class
 com\milsabores\productos\modelo\Producto.class
 com\milsabores\productos\config\FiltroConfig.class
 com\milsabores\productos\dto\ProductoDTO.class
-WebConfig.class
+com\milsabores\productos\config\WebConfig.class
 com\milsabores\productos\repositorio\ProductoRepositorio.class
 com\milsabores\productos\seguridad\JwtFiltro.class
 com\milsabores\productos\controlador\ProductoControlador.class
